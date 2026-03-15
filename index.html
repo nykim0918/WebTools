@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="로그인 없이 무료로 사용하는 개발자·직장인 온라인 도구 모음. 글자 수 세기, JSON 포맷터, Base64 인코딩, 해시 생성기, 색상 변환, 단위 변환, 타임스탬프 변환, 비밀번호 생성기 등">
+<meta name="keywords" content="온라인 툴, 글자수세기, JSON포맷터, base64인코딩, 해시생성기, 색상변환, 단위변환, 비밀번호생성기, 개발자도구">
+<meta property="og:title" content="툴킷 — 무료 온라인 도구 모음">
+<meta property="og:description" content="로그인 없이 무료. 데이터는 브라우저에서만 처리됩니다.">
+<title>툴킷 — 무료 온라인 도구 모음</title>
+
+<!-- ✅ Google AdSense: 아래 ca-pub-XXXXXXXXXX를 본인 ID로 교체하세요 -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f7f7f5;
+  --surface:#ffffff;
+  --surface2:#f0efec;
+  --border:#e4e2dd;
+  --border2:#ccc9c0;
+  --text:#181816;
+  --muted:#7a7a72;
+  --accent:#1a56db;
+  --accent-bg:#eef2ff;
+  --green:#15803d;
+  --green-bg:#f0fdf4;
+  --red:#dc2626;
+  --amber:#d97706;
+  --radius:10px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;}
+
+/* ── HEADER ── */
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.header-inner{max-width:960px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:16px;}
+.logo{font-size:18px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:-0.5px;}
+.logo span{color:var(--accent);}
+.header-nav{margin-left:auto;display:flex;gap:4px;}
+.nav-link{padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);text-decoration:none;transition:all 0.12s;}
+.nav-link:hover{background:var(--surface2);color:var(--text);}
+
+/* ── HERO ── */
+.hero{max-width:960px;margin:0 auto;padding:40px 20px 24px;}
+.hero h1{font-size:26px;font-weight:600;letter-spacing:-0.8px;margin-bottom:8px;}
+.hero p{font-size:14px;color:var(--muted);}
+.hero-badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:500;background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+
+/* ── AD SLOT ── */
+.ad-top{max-width:960px;margin:0 auto;padding:0 20px 20px;}
+.ad-box{background:var(--surface);border:1px dashed var(--border2);border-radius:var(--radius);padding:16px;text-align:center;color:var(--muted);font-size:12px;min-height:90px;display:flex;align-items:center;justify-content:center;}
+
+/* ── MAIN ── */
+.main{max-width:960px;margin:0 auto;padding:0 20px 60px;}
+
+/* ── CATEGORY TABS ── */
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+.cat{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);transition:all 0.12s;user-select:none;}
+.cat:hover{border-color:var(--accent);color:var(--accent);}
+.cat.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ── TOOL PANEL (expanded) ── */
+.tool-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;display:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.tool-panel.open{display:block;}
+.panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.panel-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.panel-header h2{font-size:15px;font-weight:600;flex:1;}
+.panel-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;line-height:1;}
+.panel-close:hover{background:var(--surface2);}
+.panel-body{padding:18px;}
+
+/* ── TOOL GRID ── */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all 0.12s;}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,86,219,0.08);}
+.tool-card.selected{border-color:var(--accent);background:var(--accent-bg);}
+.tc-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.tc-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+.tc-name{font-size:13px;font-weight:600;}
+.tc-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.tc-tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;margin-top:8px;}
+
+/* ── FORM ELEMENTS ── */
+label{font-size:12px;color:var(--muted);font-weight:500;display:block;margin-bottom:5px;}
+textarea,input[type=text],input[type=number],select{
+  width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);
+  font-family:'Noto Sans KR',sans-serif;font-size:13px;border-radius:8px;padding:9px 12px;
+  outline:none;transition:border-color 0.15s;resize:vertical;
+}
+input[type=range]{width:100%;accent-color:var(--accent);}
+textarea{min-height:120px;font-family:'JetBrains Mono',monospace;}
+textarea:focus,input[type=text]:focus,input[type=number]:focus{border-color:var(--accent);}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;font-size:13px;font-weight:500;font-family:'Noto Sans KR',sans-serif;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all 0.12s;white-space:nowrap;}
+.btn:hover{background:var(--surface2);border-color:var(--border2);}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-primary:hover{background:#1648c0;}
+.btn-row{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap;}
+
+/* ── OUTPUT BOX ── */
+.out-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;min-height:46px;position:relative;white-space:pre-wrap;word-break:break-all;line-height:1.6;font-family:'JetBrains Mono',monospace;}
+.copy-btn{position:absolute;top:8px;right:8px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent);}
+
+/* ── LAYOUTS ── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:600px){.split{grid-template-columns:1fr;}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--surface2);border-radius:8px;padding:10px;text-align:center;}
+.stat-n{font-size:22px;font-weight:600;color:var(--accent);}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── DIFF ── */
+.diff-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;max-height:300px;overflow-y:auto;}
+.diff-line{padding:3px 10px;font-size:12px;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-all;}
+.diff-add{background:#f0fdf4;color:#15803d;}
+.diff-del{background:#fef2f2;color:#dc2626;}
+.diff-eq{color:var(--muted);}
+
+/* ── COLOR ── */
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+.color-card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;transition:border-color 0.12s;}
+.color-card:hover{border-color:var(--accent);}
+.swatch{width:100%;height:38px;border-radius:6px;margin-bottom:8px;border:1px solid var(--border);}
+.color-val{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);}
+
+/* ── HASH ROWS ── */
+.hash-row{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin-bottom:8px;}
+.hash-label{font-size:12px;color:var(--muted);font-weight:500;}
+.hash-val{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hash-val:hover{border-color:var(--accent);}
+
+/* ── AD MID ── */
+.ad-mid{background:var(--surface);border:1px dashed var(--border2);border-radius:var(--radius);padding:16px;text-align:center;color:var(--muted);font-size:12px;min-height:90px;display:flex;align-items:center;justify-content:center;margin:20px 0;}
+
+/* ── FOOTER ── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:24px 20px;}
+.footer-inner{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:12px;}
+.footer-links{display:flex;gap:16px;}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{font-size:12px;color:var(--muted);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#181816;color:#fff;font-size:13px;padding:9px 20px;border-radius:20px;opacity:0;transition:opacity 0.25s;pointer-events:none;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">툴<span>킷</span></a>
+    <nav class="header-nav">
+      <a href="/" class="nav-link">홈</a>
+      <a href="privacy.html" class="nav-link">개인정보처리방침</a>
+      <a href="terms.html" class="nav-link">이용약관</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>무료 온라인 도구 모음</h1>
+  <p>로그인 없이 바로 사용 · 데이터는 브라우저에서만 처리 · 서버 저장 없음</p>
+  <div class="hero-badges">
+    <span class="badge">🔒 데이터 저장 안 함</span>
+    <span class="badge">⚡ 서버 없이 즉시 처리</span>
+    <span class="badge">📱 모바일 지원</span>
+    <span class="badge">🆓 완전 무료</span>
+  </div>
+</div>
+
+<!-- AD TOP -->
+<div class="ad-top">
+  <!-- ✅ 애드센스 광고: 아래 ins 태그의 data-ad-client, data-ad-slot을 본인 값으로 교체 -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+  <div class="ad-box">[ Google AdSense 광고 — 승인 후 위 주석을 해제하세요 ]</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- 카테고리 탭 -->
+  <div class="cats">
+    <div class="cat active" onclick="filterCat('all',this)">전체</div>
+    <div class="cat" onclick="filterCat('text',this)">📝 텍스트</div>
+    <div class="cat" onclick="filterCat('dev',this)">💻 개발</div>
+    <div class="cat" onclick="filterCat('convert',this)">🔄 변환</div>
+    <div class="cat" onclick="filterCat('util',this)">⚡ 유틸</div>
+  </div>
+
+  <!-- 열린 도구 패널 -->
+  <div class="tool-panel" id="active-panel">
+    <div class="panel-header">
+      <div class="panel-icon" id="panel-icon"></div>
+      <h2 id="panel-title"></h2>
+      <button class="panel-close" onclick="closePanel()" title="닫기">×</button>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </div>
+
+  <!-- 도구 카드 그리드 -->
+  <div class="tool-grid" id="tool-grid"></div>
+
+  <!-- AD MID -->
+  <div class="ad-mid">
+    <!-- ✅ 중간 광고
+    <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    [ Google AdSense 중간 광고 ]
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+    </div>
+    <div class="footer-copy">© 2025 툴킷. 모든 처리는 브라우저에서 이루어집니다.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">복사했어요!</div>
+
+<script>
+const TOOLS = [
+  {id:'wordcount', name:'글자 수 세기', icon:'T#', bg:'#eef2ff', cat:'text', tag:'텍스트', tagBg:'#eef2ff', tagColor:'#1a56db', desc:'글자, 단어, 문장, 바이트 수 즉시 계산'},
+  {id:'caseconv',  name:'대소문자 변환', icon:'Aa', bg:'#f0fdf4', cat:'text', tag:'텍스트', tagBg:'#f0fdf4', tagColor:'#15803d', desc:'대/소문자, 타이틀 케이스, camelCase, snake_case 변환'},
+  {id:'diff',      name:'텍스트 비교',  icon:'⟺', bg:'#fffbeb', cat:'text', tag:'비교',  tagBg:'#fffbeb', tagColor:'#d97706', desc:'두 텍스트를 줄 단위로 비교, 차이점 하이라이트'},
+  {id:'loremipsum',name:'더미 텍스트',  icon:'¶',  bg:'#f0f9ff', cat:'text', tag:'생성',  tagBg:'#f0f9ff', tagColor:'#0369a1', desc:'테스트용 한국어/영문 더미 텍스트 생성'},
+  {id:'encode',    name:'인코딩/디코딩',icon:'⇄',  bg:'#fdf4ff', cat:'dev',  tag:'개발',  tagBg:'#fdf4ff', tagColor:'#9333ea', desc:'Base64, URL, HTML 인코딩 및 디코딩'},
+  {id:'jsonformat',name:'JSON 포맷터',  icon:'{}', bg:'#f0fdf4', cat:'dev',  tag:'개발',  tagBg:'#f0fdf4', tagColor:'#15803d', desc:'JSON 정렬·검증·축소. 구문 오류 즉시 감지'},
+  {id:'regex',     name:'정규식 테스터',icon:'.*', bg:'#fff7ed', cat:'dev',  tag:'개발',  tagBg:'#fff7ed', tagColor:'#ea580c', desc:'정규식 패턴 실시간 테스트 및 매치 확인'},
+  {id:'hash',      name:'해시 생성기',  icon:'#',  bg:'#f1f5f9', cat:'dev',  tag:'보안',  tagBg:'#f1f5f9', tagColor:'#475569', desc:'SHA-1/256/512 해시를 브라우저에서 계산'},
+  {id:'colorconv', name:'색상 변환',    icon:'◉',  bg:'#fdf4ff', cat:'convert', tag:'디자인', tagBg:'#fdf4ff', tagColor:'#9333ea', desc:'HEX ↔ RGB ↔ HSL 색상 코드 변환'},
+  {id:'unitconv',  name:'단위 변환기',  icon:'↔',  bg:'#eef2ff', cat:'convert', tag:'변환', tagBg:'#eef2ff', tagColor:'#1a56db', desc:'길이·무게·온도·데이터 단위 변환'},
+  {id:'timestamp', name:'타임스탬프',   icon:'⏱', bg:'#f0fdf4', cat:'util', tag:'시간',  tagBg:'#f0fdf4', tagColor:'#15803d', desc:'Unix 타임스탬프 ↔ 날짜/시간 변환'},
+  {id:'password',  name:'비밀번호 생성기', icon:'🔑', bg:'#fdf4ff', cat:'util', tag:'보안', tagBg:'#fdf4ff', tagColor:'#9333ea', desc:'조건에 맞는 랜덤 비밀번호 생성'},
+];
+
+let currentTool = null;
+
+/* ── 카테고리 필터 ── */
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tool-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+/* ── 그리드 렌더링 ── */
+function renderGrid() {
+  const grid = document.getElementById('tool-grid');
+  grid.innerHTML = TOOLS.map(t => `
+    <div class="tool-card" id="card-${t.id}" data-cat="${t.cat}" onclick="openTool('${t.id}')">
+      <div class="tc-top">
+        <div class="tc-icon" style="background:${t.bg}">${t.icon}</div>
+        <div class="tc-name">${t.name}</div>
+      </div>
+      <div class="tc-desc">${t.desc}</div>
+      <span class="tc-tag" style="background:${t.tagBg};color:${t.tagColor}">${t.tag}</span>
+    </div>
+  `).join('');
+}
+
+/* ── 도구 패널 열기 ── */
+function openTool(id) {
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('selected'));
+  const card = document.getElementById('card-' + id);
+  card.classList.add('selected');
+
+  const t = TOOLS.find(x => x.id === id);
+  document.getElementById('panel-icon').style.cssText = `background:${t.bg}`;
+  document.getElementById('panel-icon').textContent = t.icon;
+  document.getElementById('panel-title').textContent = t.name;
+  document.getElementById('panel-body').innerHTML = getPanelHTML(id);
+
+  const panel = document.getElementById('active-panel');
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  initPanel(id);
+  currentTool = id;
+}
+
+function closePanel() {
+  document.getElementById('active-panel').classList.remove('open');
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('selected'));
+  currentTool = null;
+}
+
+/* ── 패널 HTML ── */
+function getPanelHTML(id) {
+  const map = {
+    wordcount: `
+      <label>텍스트 입력</label>
+      <textarea id="wc-in" placeholder="분석할 텍스트를 여기에 입력하세요..." oninput="updateWC()"></textarea>
+      <div class="stats">
+        <div class="stat"><div class="stat-n" id="wc-char">0</div><div class="stat-l">글자 수</div></div>
+        <div class="stat"><div class="stat-n" id="wc-word">0</div><div class="stat-l">단어 수</div></div>
+        <div class="stat"><div class="stat-n" id="wc-sent">0</div><div class="stat-l">문장 수</div></div>
+        <div class="stat"><div class="stat-n" id="wc-byte">0</div><div class="stat-l">바이트</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">공백 제외 글자: <strong id="wc-ns">0</strong>자</div>`,
+
+    caseconv: `
+      <label>입력</label>
+      <textarea id="cc-in" placeholder="변환할 텍스트를 입력하세요..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="cc('upper')">대문자</button>
+        <button class="btn" onclick="cc('lower')">소문자</button>
+        <button class="btn" onclick="cc('title')">첫글자 대문자</button>
+        <button class="btn" onclick="cc('camel')">camelCase</button>
+        <button class="btn" onclick="cc('snake')">snake_case</button>
+        <button class="btn" onclick="cc('trim')">공백 정리</button>
+      </div>
+      <label>결과</label>
+      <div class="out-box" id="cc-out"><span style="color:var(--muted)">결과가 여기에 표시됩니다</span><button class="copy-btn" onclick="copyEl('cc-out')">복사</button></div>`,
+
+    diff: `
+      <div class="split">
+        <div><label>원본</label><textarea id="diff-a" oninput="runDiff()" placeholder="원본 텍스트..."></textarea></div>
+        <div><label>수정본</label><textarea id="diff-b" oninput="runDiff()" placeholder="수정된 텍스트..."></textarea></div>
+      </div>
+      <div style="display:flex;gap:14px;font-size:12px;margin:8px 0">
+        <span style="color:var(--green)">● 추가 <strong id="d-add">0</strong>줄</span>
+        <span style="color:var(--red)">● 삭제 <strong id="d-del">0</strong>줄</span>
+      </div>
+      <div class="diff-wrap" id="diff-out"></div>`,
+
+    loremipsum: `
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+        <div><label>언어</label><select id="li-lang"><option value="ko">한국어</option><option value="en">영어</option></select></div>
+        <div><label>단락 수</label><input type="number" id="li-para" value="2" min="1" max="10"></div>
+        <div><label>길이</label><select id="li-len"><option value="short">짧게</option><option value="medium">보통</option><option value="long">길게</option></select></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="genLorem()">생성하기</button></div>
+      <div class="out-box" id="li-out" style="min-height:100px"><span style="color:var(--muted)">버튼을 눌러 더미 텍스트를 생성하세요</span><button class="copy-btn" onclick="copyEl('li-out')">복사</button></div>`,
+
+    encode: `
+      <label>입력</label>
+      <textarea id="enc-in" placeholder="인코딩 또는 디코딩할 내용을 입력하세요..." style="min-height:90px"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="doEnc('b64e')">Base64 인코딩</button>
+        <button class="btn" onclick="doEnc('b64d')">Base64 디코딩</button>
+        <button class="btn btn-primary" onclick="doEnc('urle')">URL 인코딩</button>
+        <button class="btn" onclick="doEnc('urld')">URL 디코딩</button>
+        <button class="btn" onclick="doEnc('htmle')">HTML 이스케이프</button>
+      </div>
+      <label>결과</label>
+      <div class="out-box" id="enc-out"><span style="color:var(--muted)">결과가 여기에 표시됩니다</span><button class="copy-btn" onclick="copyEl('enc-out')">복사</button></div>`,
+
+    jsonformat: `
+      <div class="split">
+        <div>
+          <label>JSON 입력</label>
+          <textarea id="jf-in" placeholder='{"name":"홍길동","age":30}' oninput="doJSON()"></textarea>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="doJSON()">포맷</button>
+            <button class="btn" onclick="doJSONmin()">축소</button>
+            <button class="btn" onclick="document.getElementById('jf-in').value='';doJSON()">초기화</button>
+          </div>
+        </div>
+        <div>
+          <label>결과</label>
+          <div class="out-box" id="jf-out" style="min-height:160px"><span style="color:var(--muted)">결과가 여기에 표시됩니다</span><button class="copy-btn" onclick="copyEl('jf-out')">복사</button></div>
+        </div>
+      </div>`,
+
+    regex: `
+      <div style="display:grid;grid-template-columns:1fr 90px;gap:10px;margin-bottom:10px">
+        <div><label>정규식 패턴</label><input type="text" id="rx-pat" value="\\d+" oninput="doRx()"></div>
+        <div><label>플래그</label><input type="text" id="rx-flag" value="g" oninput="doRx()"></div>
+      </div>
+      <label>테스트 문자열</label>
+      <textarea id="rx-txt" oninput="doRx()">전화번호: 010-1234-5678, 우편번호: 12345, 나이: 30세</textarea>
+      <div style="font-size:12px;margin:8px 0" id="rx-stat"></div>
+      <div class="out-box" id="rx-out" style="line-height:1.9"></div>`,
+
+    hash: `
+      <label>해시할 텍스트</label>
+      <textarea id="hs-in" placeholder="텍스트를 입력하면 자동으로 해시가 계산됩니다..." style="min-height:80px" oninput="doHash()"></textarea>
+      <div style="margin-top:14px">
+        ${['SHA-1','SHA-256','SHA-512'].map(a => `
+        <div class="hash-row">
+          <div class="hash-label">${a}</div>
+          <div class="hash-val" id="h-${a.replace('-','').toLowerCase()}" onclick="copyText(this.textContent)" title="클릭하여 복사">—</div>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">클릭하면 복사 · 브라우저에서만 계산, 서버 전송 없음</div>`,
+
+    colorconv: `
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+        <input type="color" id="cp-pick" value="#1a56db" onchange="updateColor(this.value)" style="width:54px;height:54px;border:1px solid var(--border);border-radius:10px;padding:3px;cursor:pointer;background:var(--bg);flex-shrink:0">
+        <div style="flex:1"><label>HEX 코드 직접 입력</label><input type="text" id="cp-hex" value="#1a56db" oninput="updateColor(this.value)" placeholder="#ff6b6b"></div>
+      </div>
+      <div class="color-grid" id="cp-out"></div>`,
+
+    unitconv: `
+      <div style="margin-bottom:12px">
+        <label>변환 유형</label>
+        <select id="uc-type" onchange="initUC()">
+          <option value="length">길이 (km, m, cm, mm, inch, ft, mile)</option>
+          <option value="weight">무게 (kg, g, lb, oz)</option>
+          <option value="temp">온도 (°C, °F, K)</option>
+          <option value="data">데이터 (TB, GB, MB, KB, B)</option>
+        </select>
+      </div>
+      <div id="uc-body"></div>`,
+
+    timestamp: `
+      <label>Unix 타임스탬프 → 날짜/시간</label>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" id="ts-in" placeholder="예: 1700000000" style="flex:1">
+        <button class="btn btn-primary" onclick="tsConv()">변환</button>
+        <button class="btn" onclick="tsNow()">현재 시각</button>
+      </div>
+      <div class="out-box" id="ts-out" style="min-height:60px"><span style="color:var(--muted)">결과가 여기에 표시됩니다</span></div>
+      <div style="height:14px"></div>
+      <label>날짜/시간 → Unix 타임스탬프</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="dt-in" placeholder="예: 2024-11-15 09:00:00" style="flex:1">
+        <button class="btn btn-primary" onclick="dtConv()">변환</button>
+      </div>
+      <div class="out-box" id="dt-out" style="margin-top:8px;min-height:40px"><span style="color:var(--muted)">결과가 여기에 표시됩니다</span></div>`,
+
+    password: `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div><label>길이: <strong id="pw-lv">16</strong>자</label><input type="range" id="pw-len" min="8" max="64" value="16" oninput="document.getElementById('pw-lv').textContent=this.value;genPW()"></div>
+        <div><label>생성 개수</label><select id="pw-cnt"><option value="1">1개</option><option value="5">5개</option><option value="10">10개</option></select></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:13px">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="pw-up" checked> 대문자 (A-Z)</label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="pw-lo" checked> 소문자 (a-z)</label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="pw-nu" checked> 숫자 (0-9)</label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="pw-sy"> 특수문자 (!@#$)</label>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="genPW()">생성하기</button></div>
+      <div class="out-box" id="pw-out" style="font-family:'JetBrains Mono',monospace"><span style="color:var(--muted)">생성 버튼을 누르세요</span><button class="copy-btn" onclick="copyEl('pw-out')">복사</button></div>`,
+  };
+  return map[id] || '';
+}
+
+function initPanel(id) {
+  if (id === 'colorconv') updateColor('#1a56db');
+  if (id === 'unitconv') initUC();
+  if (id === 'regex') doRx();
+  if (id === 'diff') {
+    document.getElementById('diff-a').value = '안녕하세요.\n오늘 날씨가 참 좋네요.\n코딩이 재미있어요.';
+    document.getElementById('diff-b').value = '안녕하세요!\n오늘 날씨가 정말 좋네요.\n코딩이 재미있어요.\n내일도 좋겠죠.';
+    runDiff();
+  }
+}
+
+/* ════════════════════════════════
+   도구 로직
+════════════════════════════════ */
+
+// 글자수
+function updateWC() {
+  const t = document.getElementById('wc-in').value;
+  document.getElementById('wc-char').textContent = t.length;
+  document.getElementById('wc-word').textContent = t.trim() ? t.trim().split(/\s+/).length : 0;
+  document.getElementById('wc-sent').textContent = (t.match(/[.!?。]/g) || []).length;
+  document.getElementById('wc-byte').textContent = new TextEncoder().encode(t).length;
+  document.getElementById('wc-ns').textContent = t.replace(/\s/g, '').length;
+}
+
+// 대소문자
+function cc(type) {
+  const v = document.getElementById('cc-in').value;
+  let r = v;
+  if (type === 'upper') r = v.toUpperCase();
+  else if (type === 'lower') r = v.toLowerCase();
+  else if (type === 'title') r = v.replace(/\S+/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase());
+  else if (type === 'camel') r = v.replace(/[-_\s]+(.)/g, (_, c) => c.toUpperCase()).replace(/^./, c => c.toLowerCase());
+  else if (type === 'snake') r = v.replace(/\s+/g, '_').toLowerCase();
+  else if (type === 'trim') r = v.replace(/[ \t]+/g, ' ').replace(/\n +/g, '\n').trim();
+  setOutText('cc-out', r);
+}
+
+// DIFF
+function runDiff() {
+  const a = (document.getElementById('diff-a') || {value:''}).value.split('\n');
+  const b = (document.getElementById('diff-b') || {value:''}).value.split('\n');
+  const res = lcs(a, b);
+  let adds = 0, dels = 0, html = '';
+  res.forEach(r => {
+    if (r[0] === 1)  { adds++; html += `<div class="diff-line diff-add">+ ${esc(r[1])}</div>`; }
+    else if (r[0] === -1) { dels++; html += `<div class="diff-line diff-del">- ${esc(r[1])}</div>`; }
+    else html += `<div class="diff-line diff-eq">  ${esc(r[1])}</div>`;
+  });
+  const o = document.getElementById('diff-out');
+  if (o) o.innerHTML = html || '<div class="diff-line diff-eq">  차이가 없습니다.</div>';
+  const da = document.getElementById('d-add'), dd = document.getElementById('d-del');
+  if (da) da.textContent = adds;
+  if (dd) dd.textContent = dels;
+}
+function lcs(a, b) {
+  const dp = [];
+  for (let i = 0; i <= a.length; i++) { dp[i] = []; for (let j = 0; j <= b.length; j++) dp[i][j] = 0; }
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j], dp[i][j-1]);
+  const res = []; let i = a.length, j = b.length;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && a[i-1] === b[j-1]) { res.unshift([0, a[i-1]]); i--; j--; }
+    else if (j > 0 && (i === 0 || dp[i][j-1] >= dp[i-1][j])) { res.unshift([1, b[j-1]]); j--; }
+    else { res.unshift([-1, a[i-1]]); i--; }
+  }
+  return res;
+}
+
+// Lorem
+const koS = ['가나다라 마바사아 자차카타 파하 순으로 이어지는 샘플 텍스트입니다.','오늘은 맑은 날씨가 이어지고 있으며 기온도 적당합니다.','이 텍스트는 레이아웃 확인을 위한 더미 콘텐츠입니다.','디자인과 개발 작업에서 활용할 수 있는 샘플 텍스트입니다.','타이포그래피와 여백을 시각적으로 확인하는 데 유용합니다.','한국어 더미 텍스트로 다양한 환경에서 테스트할 수 있습니다.','실제 콘텐츠 대신 사용되는 표준 더미 텍스트 예시입니다.','문단 길이와 행간을 확인하기 위한 연습용 텍스트입니다.'];
+const enS = ['Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.','Duis aute irure dolor in reprehenderit in voluptate velit esse.','Excepteur sint occaecat cupidatat non proident in culpa qui officia.','Curabitur pretium tincidunt lacus nulla mauris accumsan purus.'];
+function genLorem() {
+  const lang = document.getElementById('li-lang').value;
+  const para = Math.max(1, Math.min(10, parseInt(document.getElementById('li-para').value) || 2));
+  const len = document.getElementById('li-len').value;
+  const pool = lang === 'ko' ? koS : enS;
+  const spp = len === 'short' ? 2 : len === 'medium' ? 4 : 6;
+  let out = '';
+  for (let i = 0; i < para; i++) {
+    const s = []; for (let j = 0; j < spp; j++) s.push(pool[(i * spp + j) % pool.length]);
+    out += s.join(' ') + (i < para - 1 ? '\n\n' : '');
+  }
+  setOutText('li-out', out);
+}
+
+// Encode
+function doEnc(t) {
+  const v = document.getElementById('enc-in').value;
+  let r = '';
+  try {
+    if (t === 'b64e') r = btoa(unescape(encodeURIComponent(v)));
+    else if (t === 'b64d') r = decodeURIComponent(escape(atob(v)));
+    else if (t === 'urle') r = encodeURIComponent(v);
+    else if (t === 'urld') r = decodeURIComponent(v);
+    else if (t === 'htmle') r = v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  } catch(e) { r = '오류: ' + e.message; }
+  setOutText('enc-out', r);
+}
+
+// JSON
+function doJSON() {
+  const v = document.getElementById('jf-in').value.trim();
+  const o = document.getElementById('jf-out');
+  if (!v) { setOutText('jf-out', ''); return; }
+  try {
+    const p = JSON.parse(v);
+    o.style.borderColor = 'var(--border)';
+    setOutText('jf-out', JSON.stringify(p, null, 2));
+  } catch(e) {
+    o.style.borderColor = 'var(--red)';
+    setOutText('jf-out', '오류: ' + e.message);
+  }
+}
+function doJSONmin() {
+  try { const p = JSON.parse(document.getElementById('jf-in').value); document.getElementById('jf-in').value = JSON.stringify(p); } catch(e) {}
+  doJSON();
+}
+
+// Regex
+function doRx() {
+  const pat = document.getElementById('rx-pat').value;
+  const flags = document.getElementById('rx-flag').value;
+  const txt = document.getElementById('rx-txt').value;
+  const st = document.getElementById('rx-stat');
+  const out = document.getElementById('rx-out');
+  if (!pat) { if(out) out.textContent = txt; if(st) st.textContent = ''; return; }
+  try {
+    const rxg = new RegExp(pat, flags.includes('g') ? flags : flags + 'g');
+    const matches = [...txt.matchAll(rxg)];
+    if(st) st.innerHTML = `<span style="color:var(--green);font-weight:600">${matches.length}개</span> 매치됨`;
+    let html = '', last = 0;
+    matches.forEach(m => {
+      html += esc(txt.slice(last, m.index));
+      html += `<mark style="background:#fef9c3;border-radius:3px;padding:0 2px">${esc(m[0])}</mark>`;
+      last = m.index + m[0].length;
+    });
+    html += esc(txt.slice(last));
+    if(out) out.innerHTML = html || `<span style="color:var(--muted)">매치 없음</span>`;
+  } catch(e) {
+    if(st) st.innerHTML = `<span style="color:var(--red)">잘못된 정규식: ${e.message}</span>`;
+    if(out) out.textContent = txt;
+  }
+}
+
+// Hash
+async function doHash() {
+  const txt = document.getElementById('hs-in').value;
+  const enc = new TextEncoder().encode(txt);
+  async function dig(alg) {
+    if (!txt) return '—';
+    const buf = await crypto.subtle.digest(alg, enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  document.getElementById('hsha1').textContent = await dig('SHA-1');
+  document.getElementById('hsha256').textContent = await dig('SHA-256');
+  document.getElementById('hsha512').textContent = await dig('SHA-512');
+}
+
+// Color
+function updateColor(v) {
+  const c = document.createElement('canvas'); c.width = c.height = 1;
+  const ctx = c.getContext('2d'); ctx.fillStyle = v; ctx.fillRect(0,0,1,1);
+  const d = ctx.getImageData(0,0,1,1).data;
+  const [r, g, b] = [d[0], d[1], d[2]];
+  const h2 = n => n.toString(16).padStart(2,'0');
+  const hex = `#${h2(r)}${h2(g)}${h2(b)}`;
+  const pick = document.getElementById('cp-pick'), hi = document.getElementById('cp-hex');
+  if (pick) pick.value = hex;
+  if (hi && v.startsWith('#')) hi.value = hex;
+  const {h, s, l} = toHsl(r, g, b);
+  const o = document.getElementById('cp-out');
+  if (!o) return;
+  o.innerHTML = [['HEX', hex], ['RGB', `rgb(${r}, ${g}, ${b})`], ['HSL', `hsl(${h}, ${s}%, ${l}%)`]]
+    .map(([lbl, val]) => `<div class="color-card" onclick="copyText('${val}')">
+      <div class="swatch" style="background:${val}"></div>
+      <div style="font-size:11px;color:var(--muted);font-weight:500;margin-bottom:3px">${lbl}</div>
+      <div class="color-val">${val}</div>
+    </div>`).join('');
+}
+function toHsl(r,g,b){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b);let h,s,l=(max+min)/2;if(max===min){h=s=0;}else{const d=max-min;s=l>.5?d/(2-max-min):d/(max+min);h=max===r?(g-b)/d+(g<b?6:0):max===g?(b-r)/d+2:(r-g)/d+4;h/=6;}return{h:Math.round(h*360),s:Math.round(s*100),l:Math.round(l*100)};}
+
+// Unit
+const UC = {
+  length: {units:['km','m','cm','mm','inch','ft','mile'], toBase:[1000,1,0.01,0.001,0.0254,0.3048,1609.344]},
+  weight: {units:['kg','g','lb','oz'], toBase:[1,0.001,0.453592,0.0283495]},
+  temp:   {units:['°C','°F','K']},
+  data:   {units:['TB','GB','MB','KB','B'], toBase:[1e12,1e9,1e6,1e3,1]}
+};
+function initUC() {
+  const type = document.getElementById('uc-type').value;
+  const uc = UC[type];
+  let html = `<div style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:10px">
+    <div><label>값 입력</label><input type="text" id="uc-val" placeholder="숫자 입력" oninput="doUC()"></div>
+    <div><label>단위</label><select id="uc-from">${uc.units.map(u=>`<option>${u}</option>`).join('')}</select></div>
+  </div><div id="uc-res" style="display:grid;gap:6px"></div>`;
+  document.getElementById('uc-body').innerHTML = html;
+}
+function doUC() {
+  const type = document.getElementById('uc-type').value;
+  const val = parseFloat(document.getElementById('uc-val').value);
+  const from = document.getElementById('uc-from').value;
+  const uc = UC[type];
+  const res = document.getElementById('uc-res');
+  if (isNaN(val)) { res.innerHTML = ''; return; }
+  if (type === 'temp') {
+    let c = from==='°C'?val:from==='°F'?(val-32)/1.8:val-273.15;
+    res.innerHTML = `<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px">°C: <strong>${c.toFixed(2)}</strong> &nbsp;|&nbsp; °F: <strong>${(c*1.8+32).toFixed(2)}</strong> &nbsp;|&nbsp; K: <strong>${(c+273.15).toFixed(2)}</strong></div>`;
+  } else {
+    const fi = uc.units.indexOf(from), base = val * uc.toBase[fi];
+    res.innerHTML = uc.units.map((u,i)=>{
+      const v = base / uc.toBase[i];
+      return `<div style="display:flex;justify-content:space-between;padding:7px 12px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:13px"><span style="color:var(--muted)">${u}</span><strong style="font-family:'JetBrains Mono',monospace">${v>=1e6?v.toExponential(4):parseFloat(v.toPrecision(6)).toLocaleString('ko-KR')}</strong></div>`;
+    }).join('');
+  }
+}
+
+// Timestamp
+function tsConv() {
+  const v = parseInt(document.getElementById('ts-in').value);
+  if (isNaN(v)) { document.getElementById('ts-out').textContent = '올바른 타임스탬프를 입력하세요'; return; }
+  const d = new Date(v > 1e10 ? v : v * 1000);
+  document.getElementById('ts-out').textContent =
+    `한국시간 (KST): ${d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}\nUTC: ${d.toUTCString()}\nISO 8601: ${d.toISOString()}`;
+}
+function tsNow() { document.getElementById('ts-in').value = Math.floor(Date.now()/1000); tsConv(); }
+function dtConv() {
+  const v = document.getElementById('dt-in').value;
+  const d = new Date(v);
+  if (isNaN(d)) { document.getElementById('dt-out').textContent = '올바른 형식으로 입력하세요 (예: 2024-11-15 09:00:00)'; return; }
+  document.getElementById('dt-out').textContent = `Unix 타임스탬프: ${Math.floor(d.getTime()/1000)}\n밀리초: ${d.getTime()}`;
+}
+
+// Password
+function genPW() {
+  const len = parseInt(document.getElementById('pw-len').value);
+  const cnt = parseInt(document.getElementById('pw-cnt').value);
+  let pool = '';
+  if (document.getElementById('pw-up').checked) pool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (document.getElementById('pw-lo').checked) pool += 'abcdefghijklmnopqrstuvwxyz';
+  if (document.getElementById('pw-nu').checked) pool += '0123456789';
+  if (document.getElementById('pw-sy').checked) pool += '!@#$%^&*()-_=+[]{}|;:,.?';
+  if (!pool) { setOutText('pw-out', '최소 하나의 옵션을 선택하세요'); return; }
+  const arr = new Uint32Array(len * cnt);
+  crypto.getRandomValues(arr);
+  const pws = [];
+  for (let i = 0; i < cnt; i++) {
+    let pw = ''; for (let j = 0; j < len; j++) pw += pool[arr[i*len+j] % pool.length];
+    pws.push(pw);
+  }
+  setOutText('pw-out', pws.join('\n'));
+}
+
+/* ── 유틸 ── */
+function esc(s) { return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function setOutText(id, txt) {
+  const o = document.getElementById(id);
+  if (!o) return;
+  const btn = o.querySelector('.copy-btn');
+  o.textContent = txt;
+  if (btn) o.appendChild(btn);
+}
+function copyEl(id) {
+  const o = document.getElementById(id);
+  const btn = o.querySelector('.copy-btn');
+  const txt = o.cloneNode(true);
+  if (txt.querySelector('.copy-btn')) txt.querySelector('.copy-btn').remove();
+  copyText(txt.textContent.trim());
+}
+function copyText(t) {
+  navigator.clipboard.writeText(t).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1500);
+  });
+}
+
+renderGrid();
+</script>
+</body>
+</html>
